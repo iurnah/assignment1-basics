@@ -58,7 +58,10 @@ def run_embedding(
         Float[Tensor, "... d_model"]: Batch of embeddings returned by your Embedding layer.
     """
 
-    raise NotImplementedError
+    device = token_ids.device
+    model = Embedding(vocab_size, d_model, device=device) # if dtype is None, it will be float() in torch default
+    model.load_state_dict({'weight': weights})
+    return model(token_ids)
 
 
 def run_swiglu(
